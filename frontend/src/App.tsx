@@ -1,10 +1,26 @@
+import { MovieList } from './components/MovieList';
+import { useMovies } from './hooks/useMovies';
+
 function App() {
+  const { movies, isLoading, error } = useMovies();
+
   return (
     <main>
       <header className="app-header">
         <h1>CINEMOOD</h1>
         <p className="app-tagline">Find a film. Find a perspective.</p>
       </header>
+
+      <section aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Catálogo</h2>
+        {isLoading && <p className="status">Cargando películas…</p>}
+        {error && (
+          <p className="status status--error" role="alert">
+            {error}
+          </p>
+        )}
+        {!isLoading && !error && <MovieList movies={movies} />}
+      </section>
     </main>
   );
 }
