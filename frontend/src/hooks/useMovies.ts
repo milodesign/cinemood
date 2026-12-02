@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
 import { movieApi } from '../services/movieApi';
-import type { Movie } from '../types/movie';
-
-const UNEXPECTED_ERROR_MESSAGE = 'Ha ocurrido un error inesperado';
-
-const getErrorMessage = (error: unknown): string =>
-  error instanceof Error ? error.message : UNEXPECTED_ERROR_MESSAGE;
+import { getErrorMessage } from '../utils/getErrorMessage';
+import type { Movie, MovieInput } from '../types/movie';
 
 export const useMovies = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -33,5 +29,11 @@ export const useMovies = () => {
     };
   }, []);
 
-  return { movies, isLoading, error };
+  // Los errores no se capturan aquí: los recibe el formulario para mostrárselos al usuario.
+  const createMovie = async (movieInput: MovieInput) => {
+    const createdMovie = await movieApi.create(movieInput);
+    setMovies((currentMovies) => [...currentMovies, createdMovie]);
+  };
+
+  return { movies, isLoading, error, createMovie };
 };

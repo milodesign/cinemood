@@ -1,8 +1,9 @@
+import { MovieForm } from './components/MovieForm';
 import { MovieList } from './components/MovieList';
 import { useMovies } from './hooks/useMovies';
 
 function App() {
-  const { movies, isLoading, error } = useMovies();
+  const { movies, isLoading, error, createMovie } = useMovies();
 
   return (
     <main>
@@ -10,6 +11,11 @@ function App() {
         <h1>CINEMOOD</h1>
         <p className="app-tagline">Find a film. Find a perspective.</p>
       </header>
+
+      <section className="panel" aria-labelledby="create-title">
+        <h2 id="create-title">Añadir película</h2>
+        <MovieForm submitLabel="Añadir película" onSubmit={createMovie} />
+      </section>
 
       <section aria-labelledby="catalog-title">
         <h2 id="catalog-title">Catálogo</h2>
