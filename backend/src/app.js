@@ -2,6 +2,16 @@ import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
 import { notFoundHandler, errorHandler } from './middlewares/errorHandler.js';
+import { seedMovies } from './data/movies.seed.js';
+import { createInMemoryMovieRepository } from './repositories/inMemoryMovieRepository.js';
+import { createMovieService } from './services/movieService.js';
+import { createMovieController } from './controllers/movieController.js';
+import { createMovieRouter } from './routes/movieRoutes.js';
+
+// Composición de dependencias: el único lugar donde se decide qué repositorio se usa.
+const movieRepository = createInMemoryMovieRepository(seedMovies);
+const movieService = createMovieService({ movieRepository });
+const movieController = createMovieController({ movieService });
 
 const app = express();
 
@@ -15,6 +25,8 @@ app.get('/health', (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use('/api/movies', createMovieRouter({ movieController }));
 
 app.use(notFoundHandler);
 app.use(errorHandler);
