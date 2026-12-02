@@ -1,11 +1,12 @@
-import type { Movie } from '../types/movie';
-import { MovieCard } from './MovieCard';
+import { MovieListItem } from './MovieListItem';
+import type { Movie, MovieInput } from '../types/movie';
 
 interface MovieListProps {
   movies: Movie[];
+  onUpdate: (id: number, movieInput: MovieInput) => Promise<void>;
 }
 
-export function MovieList({ movies }: MovieListProps) {
+export function MovieList({ movies, onUpdate }: MovieListProps) {
   if (movies.length === 0) {
     return <p className="status">Todavía no hay películas en el catálogo.</p>;
   }
@@ -14,7 +15,7 @@ export function MovieList({ movies }: MovieListProps) {
     <ul className="movie-list">
       {movies.map((movie) => (
         <li key={movie.id}>
-          <MovieCard movie={movie} />
+          <MovieListItem movie={movie} onUpdate={onUpdate} />
         </li>
       ))}
     </ul>

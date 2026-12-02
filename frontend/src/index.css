@@ -79,6 +79,8 @@ textarea {
 }
 
 .movie-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   padding: var(--space);
   background: var(--color-surface);
@@ -190,4 +192,16 @@ textarea {
   background: var(--color-accent);
   border-color: var(--color-accent);
   font-weight: 600;
+}
+
+.movie-card--editing {
+  border-color: var(--color-accent);
+}
+
+.movie-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: var(--space);
 }

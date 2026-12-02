@@ -2,9 +2,10 @@ import type { Movie } from '../types/movie';
 
 interface MovieCardProps {
   movie: Movie;
+  onEdit: () => void;
 }
 
-export function MovieCard({ movie }: MovieCardProps) {
+export function MovieCard({ movie, onEdit }: MovieCardProps) {
   return (
     <article className="movie-card">
       <h3 className="movie-card__title">
@@ -19,6 +20,11 @@ export function MovieCard({ movie }: MovieCardProps) {
           </li>
         ))}
       </ul>
+      <div className="movie-card__actions">
+        <button type="button" className="button" onClick={onEdit}>
+          Editar
+        </button>
+      </div>
     </article>
   );
 }

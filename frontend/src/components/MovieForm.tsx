@@ -15,6 +15,7 @@ interface MovieFormProps {
   initialMovie?: MovieInput;
   submitLabel: string;
   onSubmit: (movie: MovieInput) => Promise<void>;
+  onCancel?: () => void;
 }
 
 const FIRST_FILM_YEAR = 1888;
@@ -30,7 +31,13 @@ const EMPTY_FORM: MovieFormValues = {
 
 const toFormValues = (movie?: MovieInput): MovieFormValues =>
   movie
-    ? { ...movie, year: String(movie.year), emotions: movie.emotions.join(`${EMOTION_SEPARATOR} `) }
+    ? {
+        title: movie.title,
+        year: String(movie.year),
+        director: movie.director,
+        synopsis: movie.synopsis,
+        emotions: movie.emotions.join(`${EMOTION_SEPARATOR} `),
+      }
     : EMPTY_FORM;
 
 const toMovieInput = (values: MovieFormValues): MovieInput => ({
@@ -44,7 +51,7 @@ const toMovieInput = (values: MovieFormValues): MovieInput => ({
     .filter(Boolean),
 });
 
-export function MovieForm({ initialMovie, submitLabel, onSubmit }: MovieFormProps) {
+export function MovieForm({ initialMovie, submitLabel, onSubmit, onCancel }: MovieFormProps) {
   const [values, setValues] = useState(() => toFormValues(initialMovie));
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -116,6 +123,11 @@ export function MovieForm({ initialMovie, submitLabel, onSubmit }: MovieFormProp
       )}
 
       <div className="form-actions form-field--full">
+        {onCancel && (
+          <button type="button" className="button" onClick={onCancel} disabled={isSubmitting}>
+            Cancelar
+          </button>
+        )}
         <button type="submit" className="button button--primary" disabled={isSubmitting}>
           {isSubmitting ? 'Guardando…' : submitLabel}
         </button>

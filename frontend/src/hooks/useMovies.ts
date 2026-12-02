@@ -35,5 +35,12 @@ export const useMovies = () => {
     setMovies((currentMovies) => [...currentMovies, createdMovie]);
   };
 
-  return { movies, isLoading, error, createMovie };
+  const updateMovie = async (id: number, movieInput: MovieInput) => {
+    const updatedMovie = await movieApi.update(id, movieInput);
+    setMovies((currentMovies) =>
+      currentMovies.map((movie) => (movie.id === id ? updatedMovie : movie)),
+    );
+  };
+
+  return { movies, isLoading, error, createMovie, updateMovie };
 };
