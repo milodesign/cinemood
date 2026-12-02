@@ -1,12 +1,10 @@
 import { HttpError } from '../errors/HttpError.js';
+import { HTTP_STATUS } from '../constants/httpStatus.js';
 
-const NOT_FOUND_STATUS = 404;
-const BAD_REQUEST_STATUS = 400;
-const INTERNAL_ERROR_STATUS = 500;
 const INVALID_JSON_ERROR_TYPE = 'entity.parse.failed';
 
 export const notFoundHandler = (req, res, next) => {
-  next(new HttpError(NOT_FOUND_STATUS, 'Ruta no encontrada'));
+  next(new HttpError(HTTP_STATUS.NOT_FOUND, 'Ruta no encontrada'));
 };
 
 // Express reconoce un middleware de errores porque recibe 4 parámetros,
@@ -18,9 +16,11 @@ export const errorHandler = (err, req, res, next) => {
   }
 
   if (err.type === INVALID_JSON_ERROR_TYPE) {
-    return res.status(BAD_REQUEST_STATUS).json({ error: 'El cuerpo de la petición no es un JSON válido' });
+    return res
+      .status(HTTP_STATUS.BAD_REQUEST)
+      .json({ error: 'El cuerpo de la petición no es un JSON válido' });
   }
 
   console.error(err);
-  return res.status(INTERNAL_ERROR_STATUS).json({ error: 'Error interno del servidor' });
+  return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({ error: 'Error interno del servidor' });
 };
