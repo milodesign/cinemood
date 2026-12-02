@@ -3,7 +3,7 @@ import { MovieList } from './components/MovieList';
 import { useMovies } from './hooks/useMovies';
 
 function App() {
-  const { movies, isLoading, error, createMovie, updateMovie } = useMovies();
+  const { movies, isLoading, error, createMovie, updateMovie, deleteMovie } = useMovies();
 
   return (
     <main>
@@ -25,7 +25,9 @@ function App() {
             {error}
           </p>
         )}
-        {!isLoading && !error && <MovieList movies={movies} onUpdate={updateMovie} />}
+        {!isLoading && !error && (
+          <MovieList movies={movies} onUpdate={updateMovie} onDelete={deleteMovie} />
+        )}
       </section>
     </main>
   );

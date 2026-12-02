@@ -42,5 +42,10 @@ export const useMovies = () => {
     );
   };
 
-  return { movies, isLoading, error, createMovie, updateMovie };
+  const deleteMovie = async (id: number) => {
+    await movieApi.remove(id);
+    setMovies((currentMovies) => currentMovies.filter((movie) => movie.id !== id));
+  };
+
+  return { movies, isLoading, error, createMovie, updateMovie, deleteMovie };
 };

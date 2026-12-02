@@ -1,11 +1,12 @@
+import type { ReactNode } from 'react';
 import type { Movie } from '../types/movie';
 
 interface MovieCardProps {
   movie: Movie;
-  onEdit: () => void;
+  actions?: ReactNode;
 }
 
-export function MovieCard({ movie, onEdit }: MovieCardProps) {
+export function MovieCard({ movie, actions }: MovieCardProps) {
   return (
     <article className="movie-card">
       <h3 className="movie-card__title">
@@ -20,11 +21,7 @@ export function MovieCard({ movie, onEdit }: MovieCardProps) {
           </li>
         ))}
       </ul>
-      <div className="movie-card__actions">
-        <button type="button" className="button" onClick={onEdit}>
-          Editar
-        </button>
-      </div>
+      {actions && <div className="movie-card__actions">{actions}</div>}
     </article>
   );
 }
