@@ -3,6 +3,8 @@ import { HTTP_STATUS } from '../constants/httpStatus.js';
 
 const FIRST_FILM_YEAR = 1888;
 const MAX_YEARS_AHEAD = 5;
+// Valor máximo de una columna Int de PostgreSQL.
+const MAX_DATABASE_ID = 2_147_483_647;
 
 const isNonEmptyString = (value) => typeof value === 'string' && value.trim() !== '';
 
@@ -50,7 +52,7 @@ export const validateMovieData = (data) => {
 
 export const parseMovieId = (rawId) => {
   const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
+  if (!Number.isInteger(id) || id <= 0 || id > MAX_DATABASE_ID) {
     throwBadRequest('El id de la película debe ser un número entero positivo');
   }
   return id;
