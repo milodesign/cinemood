@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  // El backend es JavaScript y Node 24 ejecuta el cliente generado (.ts) directamente.
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Movie {
+  id        Int      @id @default(autoincrement())
+  title     String
+  year      Int
+  director  String
+  synopsis  String
+  // Lista provisional de emociones (DEC-01). En una fase posterior será una tabla relacionada.
+  emotions  String[]
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("movies")
+}

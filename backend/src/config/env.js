@@ -3,7 +3,15 @@ import 'dotenv/config';
 const DEFAULT_PORT = 3000;
 const DEFAULT_CORS_ORIGIN = 'http://localhost:5173';
 
+// Falla al arrancar si falta una variable imprescindible, en lugar de fallar más tarde.
+const requireEnv = (name) => {
+  const value = process.env[name];
+  if (!value) throw new Error(`Falta la variable de entorno obligatoria ${name}`);
+  return value;
+};
+
 export const env = Object.freeze({
   port: Number(process.env.PORT) || DEFAULT_PORT,
   corsOrigin: process.env.CORS_ORIGIN || DEFAULT_CORS_ORIGIN,
+  databaseUrl: requireEnv('DATABASE_URL'),
 });
