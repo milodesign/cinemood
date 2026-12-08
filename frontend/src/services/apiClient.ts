@@ -1,4 +1,5 @@
 import { env } from '../config/env';
+import { sessionStore } from './sessionStore';
 
 const NO_CONTENT_STATUS = 204;
 const NETWORK_ERROR_STATUS = 0;
@@ -26,6 +27,14 @@ export class ApiError extends Error {
   }
 }
 
+// Si hay sesión, todas las peticiones llevan el token: así ningún servicio tiene que añadirlo a mano.
+const buildHeaders = (): HeadersInit => {
+  const token = sessionStore.getToken();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+};
+
 const sendRequest = async (url: string, init: RequestInit): Promise<Response> => {
   try {
     return await fetch(url, init);
@@ -49,7 +58,7 @@ export const apiRequest = async <T>(
 ): Promise<T> => {
   const response = await sendRequest(`${env.apiUrl}${path}`, {
     method,
-    headers: { 'Content-Type': 'application/json' },
+    headers: buildHeaders(),
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 
