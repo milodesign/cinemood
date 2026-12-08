@@ -228,3 +228,38 @@ textarea {
   justify-content: flex-end;
   gap: 8px;
 }
+
+.auth-panel {
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.auth-panel--signed-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+}
+
+.auth-panel--signed-in p {
+  margin: 0;
+}
+
+.login-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
+  gap: var(--space);
+}
+
+.login-form__error {
+  grid-column: 1 / -1;
+}
+
+.role-badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 999px;
+}

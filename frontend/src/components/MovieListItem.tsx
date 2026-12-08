@@ -9,11 +9,12 @@ type ItemMode = 'viewing' | 'editing' | 'confirmingDelete';
 
 interface MovieListItemProps {
   movie: Movie;
+  canManage: boolean;
   onUpdate: (id: number, movieInput: MovieInput) => Promise<void>;
   onDelete: (id: number) => Promise<void>;
 }
 
-export function MovieListItem({ movie, onUpdate, onDelete }: MovieListItemProps) {
+export function MovieListItem({ movie, canManage, onUpdate, onDelete }: MovieListItemProps) {
   const [mode, setMode] = useState<ItemMode>('viewing');
 
   const showMovie = () => setMode('viewing');
@@ -22,6 +23,9 @@ export function MovieListItem({ movie, onUpdate, onDelete }: MovieListItemProps)
     await onUpdate(movie.id, movieInput);
     showMovie();
   };
+
+  // Solo el ADMIN ve los botones. El backend también lo comprueba: ocultarlos no es la seguridad real.
+  if (!canManage) return <MovieCard movie={movie} />;
 
   if (mode === 'editing') {
     return (
