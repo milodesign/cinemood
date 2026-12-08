@@ -13,6 +13,7 @@ import { createPrismaUserRepository } from './repositories/prismaUserRepository.
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
 import { createAuthRouter } from './routes/authRoutes.js';
+import { createAuthMiddleware } from './middlewares/authMiddleware.js';
 
 // Composición de dependencias: el único lugar donde se decide qué repositorio se usa.
 const movieRepository = createPrismaMovieRepository(prisma);
@@ -23,6 +24,7 @@ const userRepository = createPrismaUserRepository(prisma);
 const tokenService = createTokenService({ secret: env.jwtSecret, expiresIn: env.jwtExpiresIn });
 const authService = createAuthService({ userRepository, passwordHasher, tokenService });
 const authController = createAuthController({ authService });
+const authMiddleware = createAuthMiddleware({ tokenService });
 
 const app = express();
 
@@ -38,7 +40,7 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/auth', createAuthRouter({ authController }));
-app.use('/api/movies', createMovieRouter({ movieController }));
+app.use('/api/movies', createMovieRouter({ movieController, authMiddleware }));
 
 app.use(notFoundHandler);
 app.use(errorHandler);
