@@ -1,18 +1,9 @@
-import { HttpError } from '../errors/HttpError.js';
-import { HTTP_STATUS } from '../constants/httpStatus.js';
+import { isNonEmptyString, isPlainObject, throwBadRequest } from './validationHelpers.js';
 
 const FIRST_FILM_YEAR = 1888;
 const MAX_YEARS_AHEAD = 5;
 // Valor máximo de una columna Int de PostgreSQL.
 const MAX_DATABASE_ID = 2_147_483_647;
-
-const isNonEmptyString = (value) => typeof value === 'string' && value.trim() !== '';
-
-const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-
-const throwBadRequest = (message) => {
-  throw new HttpError(HTTP_STATUS.BAD_REQUEST, message);
-};
 
 const collectMovieErrors = ({ title, year, director, synopsis, emotions }) => {
   const errors = [];

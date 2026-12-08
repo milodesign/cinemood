@@ -7,11 +7,20 @@ import { createPrismaMovieRepository } from './repositories/prismaMovieRepositor
 import { createMovieService } from './services/movieService.js';
 import { createMovieController } from './controllers/movieController.js';
 import { createMovieRouter } from './routes/movieRoutes.js';
+import { passwordHasher } from './security/passwordHasher.js';
+import { createPrismaUserRepository } from './repositories/prismaUserRepository.js';
+import { createAuthService } from './services/authService.js';
+import { createAuthController } from './controllers/authController.js';
+import { createAuthRouter } from './routes/authRoutes.js';
 
 // Composición de dependencias: el único lugar donde se decide qué repositorio se usa.
 const movieRepository = createPrismaMovieRepository(prisma);
 const movieService = createMovieService({ movieRepository });
 const movieController = createMovieController({ movieService });
+
+const userRepository = createPrismaUserRepository(prisma);
+const authService = createAuthService({ userRepository, passwordHasher });
+const authController = createAuthController({ authService });
 
 const app = express();
 
@@ -26,6 +35,7 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.use('/api/auth', createAuthRouter({ authController }));
 app.use('/api/movies', createMovieRouter({ movieController }));
 
 app.use(notFoundHandler);
