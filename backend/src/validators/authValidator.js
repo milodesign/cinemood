@@ -48,3 +48,15 @@ export const validateRegisterData = (data) => {
     password: data.password,
   };
 };
+
+// En el login no se comprueba la longitud mínima: solo que lleguen los dos campos.
+// Si los datos no coinciden, el servicio responde con un mensaje genérico.
+export const validateLoginData = (data) => {
+  ensureObject(data);
+
+  if (!isValidEmail(data.email) || !isNonEmptyString(data.password)) {
+    throwBadRequest('Introduce un email válido y tu contraseña');
+  }
+
+  return { email: normalizeEmail(data.email), password: data.password };
+};

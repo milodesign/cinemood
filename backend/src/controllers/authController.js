@@ -6,5 +6,10 @@ export const createAuthController = ({ authService }) => {
     res.status(HTTP_STATUS.CREATED).json(user);
   };
 
-  return { register };
+  const login = async (req, res) => {
+    const session = await authService.login(req.body);
+    res.status(HTTP_STATUS.OK).json(session);
+  };
+
+  return { register, login };
 };

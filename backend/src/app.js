@@ -8,6 +8,7 @@ import { createMovieService } from './services/movieService.js';
 import { createMovieController } from './controllers/movieController.js';
 import { createMovieRouter } from './routes/movieRoutes.js';
 import { passwordHasher } from './security/passwordHasher.js';
+import { createTokenService } from './security/tokenService.js';
 import { createPrismaUserRepository } from './repositories/prismaUserRepository.js';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
@@ -19,7 +20,8 @@ const movieService = createMovieService({ movieRepository });
 const movieController = createMovieController({ movieService });
 
 const userRepository = createPrismaUserRepository(prisma);
-const authService = createAuthService({ userRepository, passwordHasher });
+const tokenService = createTokenService({ secret: env.jwtSecret, expiresIn: env.jwtExpiresIn });
+const authService = createAuthService({ userRepository, passwordHasher, tokenService });
 const authController = createAuthController({ authService });
 
 const app = express();
