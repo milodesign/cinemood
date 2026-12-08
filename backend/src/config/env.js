@@ -5,7 +5,7 @@ const DEFAULT_CORS_ORIGIN = 'http://localhost:5173';
 const DEFAULT_JWT_EXPIRES_IN = '1d';
 
 // Falla al arrancar si falta una variable imprescindible, en lugar de fallar más tarde.
-const requireEnv = (name) => {
+export const requireEnv = (name) => {
   const value = process.env[name];
   if (!value) throw new Error(`Falta la variable de entorno obligatoria ${name}`);
   return value;
