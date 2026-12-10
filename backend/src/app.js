@@ -28,7 +28,7 @@ const authMiddleware = createAuthMiddleware({ tokenService });
 
 const app = express();
 
-app.use(cors({ origin: env.corsOrigin }));
+app.use(cors({ origin: env.corsOrigins }));
 app.use(express.json());
 
 app.get('/health', (req, res) => {
