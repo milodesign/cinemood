@@ -28,6 +28,20 @@ export const createPrismaMovieRepository = (prisma) => {
 
   const findById = (id) => prisma.movie.findUnique({ where: { id }, select: MOVIE_FIELDS });
 
+  // `has`: la lista de emociones de la película contiene esta emoción.
+  const findByEmotion = (emotion) =>
+    prisma.movie.findMany({
+      where: { emotions: { has: emotion } },
+      select: MOVIE_FIELDS,
+      orderBy: { id: 'asc' },
+    });
+
+  // Solo se piden las emociones de cada película; la lista sin repetidos se construye en el servicio.
+  const findAllEmotionLists = async () => {
+    const movies = await prisma.movie.findMany({ select: { emotions: true } });
+    return movies.map((movie) => movie.emotions);
+  };
+
   const create = (movieData) => prisma.movie.create({ data: movieData, select: MOVIE_FIELDS });
 
   const update = (id, movieData) =>
@@ -42,5 +56,5 @@ export const createPrismaMovieRepository = (prisma) => {
       return true;
     }, false);
 
-  return { findAll, findById, create, update, remove };
+  return { findAll, findById, findByEmotion, findAllEmotionLists, create, update, remove };
 };

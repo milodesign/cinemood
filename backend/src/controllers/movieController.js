@@ -13,6 +13,16 @@ export const createMovieController = ({ movieService }) => {
     res.status(HTTP_STATUS.OK).json(movie);
   };
 
+  const searchByEmotion = async (req, res) => {
+    const movies = await movieService.searchByEmotion(req.query.emotion);
+    res.status(HTTP_STATUS.OK).json(movies);
+  };
+
+  const getEmotions = async (req, res) => {
+    const emotions = await movieService.getAvailableEmotions();
+    res.status(HTTP_STATUS.OK).json(emotions);
+  };
+
   const create = async (req, res) => {
     const movie = await movieService.createMovie(req.body);
     res.status(HTTP_STATUS.CREATED).json(movie);
@@ -28,5 +38,5 @@ export const createMovieController = ({ movieService }) => {
     res.status(HTTP_STATUS.NO_CONTENT).end();
   };
 
-  return { getAll, getById, create, update, remove };
+  return { getAll, getById, searchByEmotion, getEmotions, create, update, remove };
 };

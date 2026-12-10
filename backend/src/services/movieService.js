@@ -1,8 +1,9 @@
 import { HttpError } from '../errors/HttpError.js';
 import { HTTP_STATUS } from '../constants/httpStatus.js';
-import { validateMovieData, parseMovieId } from '../validators/movieValidator.js';
+import { validateMovieData, parseMovieId, parseEmotion } from '../validators/movieValidator.js';
 
 const MOVIE_NOT_FOUND_MESSAGE = 'Película no encontrada';
+const SPANISH_LOCALE = 'es';
 
 const ensureFound = (result) => {
   if (!result) throw new HttpError(HTTP_STATUS.NOT_FOUND, MOVIE_NOT_FOUND_MESSAGE);
@@ -15,6 +16,15 @@ export const createMovieService = ({ movieRepository }) => {
   const getMovieById = async (rawId) => {
     const movie = await movieRepository.findById(parseMovieId(rawId));
     return ensureFound(movie);
+  };
+
+  const searchByEmotion = (rawEmotion) => movieRepository.findByEmotion(parseEmotion(rawEmotion));
+
+  // Une las emociones de todas las películas, sin repetidos y en orden alfabético.
+  const getAvailableEmotions = async () => {
+    const emotionLists = await movieRepository.findAllEmotionLists();
+    const uniqueEmotions = new Set(emotionLists.flat());
+    return [...uniqueEmotions].sort((a, b) => a.localeCompare(b, SPANISH_LOCALE));
   };
 
   const createMovie = (data) => movieRepository.create(validateMovieData(data));
@@ -30,5 +40,13 @@ export const createMovieService = ({ movieRepository }) => {
     ensureFound(wasDeleted);
   };
 
-  return { getAllMovies, getMovieById, createMovie, updateMovie, deleteMovie };
+  return {
+    getAllMovies,
+    getMovieById,
+    searchByEmotion,
+    getAvailableEmotions,
+    createMovie,
+    updateMovie,
+    deleteMovie,
+  };
 };

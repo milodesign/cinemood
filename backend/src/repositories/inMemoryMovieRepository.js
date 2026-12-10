@@ -16,6 +16,11 @@ export const createInMemoryMovieRepository = (initialMovies = []) => {
     return movie ? clone(movie) : null;
   };
 
+  const findByEmotion = async (emotion) =>
+    movies.filter((movie) => movie.emotions.includes(emotion)).map(clone);
+
+  const findAllEmotionLists = async () => movies.map((movie) => [...movie.emotions]);
+
   const create = async (movieData) => {
     const movie = { id: nextId++, ...clone(movieData) };
     movies.push(movie);
@@ -38,5 +43,5 @@ export const createInMemoryMovieRepository = (initialMovies = []) => {
     return true;
   };
 
-  return { findAll, findById, create, update, remove };
+  return { findAll, findById, findByEmotion, findAllEmotionLists, create, update, remove };
 };

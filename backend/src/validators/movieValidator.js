@@ -22,9 +22,10 @@ const collectMovieErrors = ({ title, year, director, synopsis, emotions }) => {
   return errors;
 };
 
-const normalizeEmotions = (emotions) => [
-  ...new Set(emotions.map((emotion) => emotion.trim().toLowerCase())),
-];
+// Misma normalización al guardar y al buscar, para que "Triste " encuentre "triste".
+const normalizeEmotion = (emotion) => emotion.trim().toLowerCase();
+
+const normalizeEmotions = (emotions) => [...new Set(emotions.map(normalizeEmotion))];
 
 export const validateMovieData = (data) => {
   if (!isPlainObject(data)) throwBadRequest('Se esperaba un objeto JSON con los datos de la película');
@@ -47,4 +48,9 @@ export const parseMovieId = (rawId) => {
     throwBadRequest('El id de la película debe ser un número entero positivo');
   }
   return id;
+};
+
+export const parseEmotion = (rawEmotion) => {
+  if (!isNonEmptyString(rawEmotion)) throwBadRequest('Indica una emoción para buscar');
+  return normalizeEmotion(rawEmotion);
 };
