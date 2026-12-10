@@ -7,6 +7,9 @@ export function AuthPanel() {
   if (!user) {
     return (
       <section className="panel auth-panel" aria-label="Iniciar sesión">
+        <p className="auth-panel__hint">
+          Inicia sesión para descubrir películas según tu estado de ánimo.
+        </p>
         <LoginForm />
       </section>
     );

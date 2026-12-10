@@ -1,12 +1,13 @@
 import { AuthPanel } from './components/AuthPanel';
 import { MovieForm } from './components/MovieForm';
 import { MovieList } from './components/MovieList';
+import { MoodSearch } from './components/MoodSearch';
 import { useAuth } from './hooks/useAuth';
 import { useMovies } from './hooks/useMovies';
 
 function App() {
   const { movies, isLoading, error, createMovie, updateMovie, deleteMovie } = useMovies();
-  const { isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
 
   return (
     <main>
@@ -16,6 +17,8 @@ function App() {
       </header>
 
       <AuthPanel />
+
+      {user && <MoodSearch />}
 
       {isAdmin && (
         <section className="panel" aria-labelledby="create-title">
