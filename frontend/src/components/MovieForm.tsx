@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { useAsyncAction } from '../hooks/useAsyncAction';
 import type { MovieInput } from '../types/movie';
 
 // En el formulario todo es texto; se convierte a MovieInput solo al enviar.
@@ -53,8 +53,7 @@ const toMovieInput = (values: MovieFormValues): MovieInput => ({
 
 export function MovieForm({ initialMovie, submitLabel, onSubmit, onCancel }: MovieFormProps) {
   const [values, setValues] = useState(() => toFormValues(initialMovie));
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { error, isPending: isSubmitting, run } = useAsyncAction();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
@@ -63,17 +62,8 @@ export function MovieForm({ initialMovie, submitLabel, onSubmit, onCancel }: Mov
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError(null);
-    setIsSubmitting(true);
-
-    try {
-      await onSubmit(toMovieInput(values));
-      setValues(toFormValues(initialMovie));
-    } catch (err) {
-      setError(getErrorMessage(err));
-    } finally {
-      setIsSubmitting(false);
-    }
+    const succeeded = await run(() => onSubmit(toMovieInput(values)));
+    if (succeeded) setValues(toFormValues(initialMovie));
   };
 
   return (

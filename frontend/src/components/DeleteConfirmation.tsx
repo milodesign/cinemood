@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { useAsyncAction } from '../hooks/useAsyncAction';
 
 interface DeleteConfirmationProps {
   itemName: string;
@@ -8,22 +7,9 @@ interface DeleteConfirmationProps {
 }
 
 export function DeleteConfirmation({ itemName, onConfirm, onCancel }: DeleteConfirmationProps) {
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { error, isPending: isDeleting, run } = useAsyncAction();
 
-  // Si el borrado va bien, este componente desaparece con la película,
-  // por eso solo se restablece `isDeleting` cuando hay un error.
-  const handleConfirm = async () => {
-    setError(null);
-    setIsDeleting(true);
-
-    try {
-      await onConfirm();
-    } catch (err) {
-      setError(getErrorMessage(err));
-      setIsDeleting(false);
-    }
-  };
+  const handleConfirm = () => run(onConfirm);
 
   return (
     <div className="delete-confirmation">

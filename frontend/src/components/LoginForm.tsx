@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
+import { useAsyncAction } from '../hooks/useAsyncAction';
 import { useAuth } from '../hooks/useAuth';
-import { getErrorMessage } from '../utils/getErrorMessage';
 import type { LoginCredentials } from '../types/auth';
 
 const EMPTY_CREDENTIALS: LoginCredentials = { email: '', password: '' };
@@ -8,27 +8,16 @@ const EMPTY_CREDENTIALS: LoginCredentials = { email: '', password: '' };
 export function LoginForm() {
   const { login } = useAuth();
   const [credentials, setCredentials] = useState(EMPTY_CREDENTIALS);
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { error, isPending: isSubmitting, run } = useAsyncAction();
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
     setCredentials((current) => ({ ...current, [name]: value }));
   };
 
-  // Si el login va bien, este formulario desaparece (AuthPanel muestra el saludo),
-  // por eso solo se restablece `isSubmitting` cuando hay un error.
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError(null);
-    setIsSubmitting(true);
-
-    try {
-      await login(credentials);
-    } catch (err) {
-      setError(getErrorMessage(err));
-      setIsSubmitting(false);
-    }
+    await run(() => login(credentials));
   };
 
   return (
