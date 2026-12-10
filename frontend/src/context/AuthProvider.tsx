@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { AuthContext } from './authContext';
 import { authApi } from '../services/authApi';
 import { sessionStore } from '../services/sessionStore';
-import type { LoginCredentials, Session } from '../types/auth';
+import type { LoginCredentials, RegisterData, Session } from '../types/auth';
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -18,6 +18,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setSession(newSession);
   };
 
+  // Tras crear la cuenta se inicia sesión directamente: el usuario no repite sus datos.
+  const register = async (data: RegisterData) => {
+    await authApi.register(data);
+    await login({ email: data.email, password: data.password });
+  };
+
   const logout = () => {
     sessionStore.clearSession();
     setSession(null);
@@ -27,6 +33,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const isAdmin = user?.role === 'ADMIN';
 
   return (
-    <AuthContext.Provider value={{ user, isAdmin, login, logout }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, isAdmin, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
   );
 }

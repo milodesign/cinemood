@@ -1,10 +1,11 @@
 import { createContext } from 'react';
-import type { LoginCredentials, User } from '../types/auth';
+import type { LoginCredentials, RegisterData, User } from '../types/auth';
 
 export interface AuthContextValue {
   user: User | null;
   isAdmin: boolean;
   login: (credentials: LoginCredentials) => Promise<void>;
+  register: (data: RegisterData) => Promise<void>;
   logout: () => void;
 }
 

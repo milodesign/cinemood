@@ -1,16 +1,37 @@
+import { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { LoginForm } from './LoginForm';
+import { RegisterForm } from './RegisterForm';
+
+type AuthMode = 'login' | 'register';
 
 export function AuthPanel() {
   const { user, isAdmin, logout } = useAuth();
+  const [mode, setMode] = useState<AuthMode>('login');
 
   if (!user) {
+    const isLogin = mode === 'login';
+
     return (
-      <section className="panel auth-panel" aria-label="Iniciar sesión">
+      <section className="panel auth-panel" aria-label={isLogin ? 'Iniciar sesión' : 'Crear cuenta'}>
         <p className="auth-panel__hint">
-          Inicia sesión para descubrir películas según tu estado de ánimo.
+          {isLogin
+            ? 'Inicia sesión para descubrir películas según tu estado de ánimo.'
+            : 'Crea tu cuenta para descubrir películas según tu estado de ánimo.'}
         </p>
-        <LoginForm />
+
+        {isLogin ? <LoginForm /> : <RegisterForm />}
+
+        <p className="auth-panel__switch">
+          {isLogin ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}{' '}
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => setMode(isLogin ? 'register' : 'login')}
+          >
+            {isLogin ? 'Regístrate' : 'Inicia sesión'}
+          </button>
+        </p>
       </section>
     );
   }

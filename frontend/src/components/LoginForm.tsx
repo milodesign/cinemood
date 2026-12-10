@@ -21,7 +21,7 @@ export function LoginForm() {
   };
 
   return (
-    <form className="login-form" onSubmit={handleSubmit}>
+    <form className="auth-form" onSubmit={handleSubmit}>
       <label className="form-field">
         <span>Email</span>
         <input
@@ -51,7 +51,7 @@ export function LoginForm() {
       </button>
 
       {error && (
-        <p className="status status--error login-form__error" role="alert">
+        <p className="status status--error auth-form__error" role="alert">
           {error}
         </p>
       )}

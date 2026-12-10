@@ -244,14 +244,14 @@ textarea {
   margin: 0;
 }
 
-.login-form {
+.auth-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   align-items: end;
   gap: var(--space);
 }
 
-.login-form__error {
+.auth-form__error {
   grid-column: 1 / -1;
 }
 
@@ -298,4 +298,19 @@ textarea {
 
 .mood-search__summary {
   margin: 0 0 var(--space);
+}
+
+.auth-panel__switch {
+  margin: var(--space) 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.link-button {
+  padding: 0;
+  color: var(--color-accent);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
 }
