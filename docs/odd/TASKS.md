@@ -15,11 +15,11 @@ Cada tarea debe analizarse, planificarse, implementarse, probarse y documentarse
 - [x] Proyecto local conectado con GitHub.
 - [x] Stack tecnológico definido.
 - [x] Documentación inicial ODD preparada.
-- [ ] Estructura de carpetas frontend y backend.
-- [ ] Configuración inicial del frontend.
-- [ ] Configuración inicial del backend.
-- [ ] Conexión con Supabase.
-- [ ] Primer despliegue en Vercel y Render.
+- [x] Estructura de carpetas frontend y backend.
+- [x] Configuración inicial del frontend.
+- [x] Configuración inicial del backend.
+- [x] Conexión con Supabase.
+- [x] Primer despliegue en Vercel y Render.
 
 ## 3. Fases de desarrollo
 
@@ -33,49 +33,51 @@ Cada tarea debe analizarse, planificarse, implementarse, probarse y documentarse
 
 ### Fase 2 — Preparación del entorno
 
-- [ ] Crear la estructura inicial del proyecto.
-- [ ] Configurar el frontend con React, TypeScript y Vite.
-- [ ] Configurar el backend con Node.js y Express.
-- [ ] Configurar JavaScript ES Modules en el backend.
-- [ ] Instalar y organizar las dependencias necesarias.
-- [ ] Crear los archivos `.env.example`.
-- [ ] Comprobar que frontend y backend funcionan localmente.
+- [x] Crear la estructura inicial del proyecto.
+- [x] Configurar el frontend con React, TypeScript y Vite.
+- [x] Configurar el backend con Node.js y Express.
+- [x] Configurar JavaScript ES Modules en el backend.
+- [x] Instalar y organizar las dependencias necesarias.
+- [x] Crear los archivos `.env.example`.
+- [x] Comprobar que frontend y backend funcionan localmente.
 
 ### Fase 3 — Base de datos
 
-- [ ] Crear y configurar el proyecto en Supabase.
-- [ ] Configurar Prisma en el backend.
-- [ ] Definir el modelo de usuarios.
-- [ ] Definir los modelos de películas y emociones.
+- [x] Crear y configurar el proyecto en Supabase.
+- [x] Configurar Prisma en el backend.
+- [x] Definir el modelo de usuarios.
+- [x] Definir el modelo de películas (con las emociones como lista provisional).
+- [ ] Definir el modelo de emociones como tabla relacionada (pendiente de DEC-01).
 - [ ] Crear las relaciones necesarias.
-- [ ] Ejecutar las primeras migraciones.
-- [ ] Verificar la conexión entre backend y base de datos.
+- [x] Ejecutar las primeras migraciones.
+- [x] Verificar la conexión entre backend y base de datos.
 
 ### Fase 4 — Autenticación y usuarios
 
-- [ ] Implementar el registro de usuarios.
-- [ ] Encriptar contraseñas con bcrypt.
-- [ ] Implementar inicio de sesión.
-- [ ] Implementar autenticación mediante JWT.
-- [ ] Implementar autorización según los roles USER y ADMIN.
-- [ ] Proteger las rutas privadas.
-- [ ] Probar los flujos de autenticación.
+- [x] Implementar el registro de usuarios.
+- [x] Encriptar contraseñas con bcrypt.
+- [x] Implementar inicio de sesión.
+- [x] Implementar autenticación mediante JWT.
+- [x] Implementar autorización según los roles USER y ADMIN.
+- [x] Proteger las rutas privadas.
+- [x] Probar los flujos de autenticación.
+- [x] Crear el usuario ADMIN mediante un mecanismo controlado (script de seed).
 
 ### Fase 5 — Catálogo cinematográfico
 
-- [ ] Definir la estructura de los datos de las películas.
+- [x] Definir la estructura de los datos de las películas.
 - [ ] Investigar la fuente de información cinematográfica.
 - [ ] Investigar las posibilidades de TMDB y scraping.
-- [ ] Implementar la consulta y almacenamiento de películas.
-- [ ] Asociar películas con emociones.
-- [ ] Implementar la gestión del catálogo por parte del ADMIN.
-- [ ] Probar las operaciones de gestión del catálogo.
+- [x] Implementar la consulta y almacenamiento de películas.
+- [x] Asociar películas con emociones (provisionalmente como lista de etiquetas).
+- [x] Implementar la gestión del catálogo por parte del ADMIN.
+- [x] Probar las operaciones de gestión del catálogo.
 
 ### Fase 6 — Sistema de recomendaciones
 
-- [ ] Definir las emociones disponibles para el usuario.
-- [ ] Implementar la selección del estado emocional.
-- [ ] Crear la lógica de búsqueda de películas compatibles.
+- [ ] Definir las emociones disponibles para el usuario (hoy se obtienen del catálogo; lista definitiva pendiente de DEC-01).
+- [x] Implementar la selección del estado emocional.
+- [x] Crear la lógica de búsqueda de películas compatibles.
 - [ ] Implementar la selección de una película del catálogo.
 - [ ] Integrar un proveedor de inteligencia artificial.
 - [ ] Generar la explicación de la recomendación.
@@ -86,13 +88,14 @@ Cada tarea debe analizarse, planificarse, implementarse, probarse y documentarse
 
 ### Fase 7 — Integración y experiencia de usuario
 
-- [ ] Conectar el frontend con el backend.
-- [ ] Implementar las pantallas de registro e inicio de sesión.
-- [ ] Implementar la interfaz de selección emocional.
-- [ ] Implementar la pantalla de resultados.
-- [ ] Implementar la interfaz de administración.
-- [ ] Validar formularios y controlar errores.
+- [x] Conectar el frontend con el backend.
+- [x] Implementar las pantallas de registro e inicio de sesión.
+- [x] Implementar la interfaz de selección emocional.
+- [x] Implementar la pantalla de resultados.
+- [x] Implementar la interfaz de administración.
+- [x] Validar formularios y controlar errores.
 - [ ] Revisar la experiencia en distintos tamaños de pantalla.
+- [ ] Aplicar un framework de estilos (Tailwind CSS o Bootstrap, recomendación del profesor).
 
 ### Fase 8 — Inteligencia artificial avanzada y pgvector
 
@@ -105,20 +108,20 @@ Cada tarea debe analizarse, planificarse, implementarse, probarse y documentarse
 
 ### Fase 9 — Pruebas y despliegue
 
-- [ ] Probar los principales flujos de usuario.
-- [ ] Comprobar permisos y seguridad.
-- [ ] Verificar el funcionamiento del sistema ante errores.
-- [ ] Configurar las variables de entorno de producción.
-- [ ] Desplegar el backend en Render.
-- [ ] Desplegar el frontend en Vercel.
-- [ ] Verificar la comunicación entre ambos servicios.
-- [ ] Actualizar la documentación final.
+- [x] Probar los principales flujos de usuario.
+- [x] Comprobar permisos y seguridad.
+- [x] Verificar el funcionamiento del sistema ante errores.
+- [x] Configurar las variables de entorno de producción.
+- [x] Desplegar el backend en Render.
+- [x] Desplegar el frontend en Vercel.
+- [x] Verificar la comunicación entre ambos servicios.
+- [ ] Actualizar la documentación final (README actualizado con el estado del MVP; revisar el resto al cerrar el proyecto).
 
 ## 4. Reglas de trabajo
 
 1. No implementar varias tareas importantes simultáneamente.
 2. Analizar y planificar cada tarea antes de modificar archivos.
-3. Revisar los cambios propuestos por Antigravity antes de aceptarlos.
+3. Revisar y entender cada cambio antes de aceptarlo.
 4. Ejecutar pruebas después de cada implementación.
 5. No avanzar si la tarea actual presenta errores pendientes.
 6. Mantener la documentación actualizada.
