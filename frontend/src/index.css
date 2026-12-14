@@ -314,3 +314,57 @@ textarea {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.recommendation {
+  margin-bottom: calc(var(--space) * 2);
+  padding: calc(var(--space) * 1.5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.recommendation__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.recommendation__title {
+  margin-bottom: 4px;
+  font-size: 1.4rem;
+}
+
+.recommendation__block {
+  margin-top: var(--space);
+}
+
+.recommendation__block h4 {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.recommendation__block p {
+  margin: 0;
+}
+
+.recommendation__question p {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.recommendation__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 1.5);
+}
+
+.recommendation__source {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

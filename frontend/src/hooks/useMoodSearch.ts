@@ -35,7 +35,8 @@ export const useMoodSearch = () => {
     };
   }, []);
 
-  const searchByEmotion = async (emotion: string) => {
+  // Devuelve las películas encontradas, o null si otra búsqueda más reciente la ha sustituido.
+  const searchByEmotion = async (emotion: string): Promise<Movie[] | null> => {
     const searchId = ++latestSearchIdRef.current;
     const isLatestSearch = () => searchId === latestSearchIdRef.current;
 
@@ -45,12 +46,15 @@ export const useMoodSearch = () => {
 
     try {
       const movies = await movieApi.searchByEmotion(emotion);
-      if (isLatestSearch()) setResults(movies);
+      if (!isLatestSearch()) return null;
+      setResults(movies);
+      return movies;
     } catch (err) {
       if (isLatestSearch()) {
         setResults([]);
         setError(getErrorMessage(err));
       }
+      return null;
     } finally {
       if (isLatestSearch()) setIsSearching(false);
     }
