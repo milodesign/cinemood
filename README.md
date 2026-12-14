@@ -2,7 +2,7 @@
 
 **Find a film. Find a perspective.**
 
-> **Estado actual del proyecto:** MVP funcional desplegado. Incluye registro e inicio de sesión con roles, gestión del catálogo para administradores y búsqueda de películas por estado de ánimo. La integración con IA (reflexiones y preguntas) es la siguiente fase.
+> **Estado actual del proyecto:** MVP funcional desplegado. Incluye registro e inicio de sesión con roles, gestión del catálogo para administradores, búsqueda de películas por estado de ánimo y recomendaciones con explicación, reflexión y pregunta generadas con IA (con respuesta alternativa si la IA no está disponible).
 
 ## Demo en producción
 
@@ -31,6 +31,7 @@ Ofrecer una experiencia sencilla y cuidada que conecte el cine con el autoconoci
 **Usuarios (`USER`)**
 - Registro con inicio de sesión automático e inicio de sesión con email y contraseña.
 - Búsqueda de películas por estado de ánimo: el usuario elige una emoción y recibe las películas compatibles del catálogo. Si no hay ninguna, la aplicación lo indica de forma controlada.
+- Recomendación personalizada: una película del catálogo para esa emoción, con una explicación, una reflexión y una pregunta introspectiva generadas con IA. Se indica si el texto lo ha generado la IA, y se puede pedir otra recomendación.
 - La sesión se mantiene al recargar la página.
 
 **Administradores (`ADMIN`)**
@@ -47,8 +48,8 @@ Ofrecer una experiencia sencilla y cuidada que conecte el cine con el autoconoci
 
 1. El sistema parte de un catálogo propio de películas en una base de datos relacional, con información y etiquetas emocionales. ✅ *Implementado.*
 2. Ante el estado emocional elegido por el usuario, el backend selecciona películas compatibles dentro del catálogo, evitando que la IA invente títulos inexistentes. ✅ *Implementado (búsqueda por emoción).*
-3. A partir de la película seleccionada, una integración de inteligencia artificial elaborará la explicación, la enseñanza o reflexión y la pregunta introspectiva. ⏳ *Pendiente.*
-4. Si el servicio de IA no responde o falla, la aplicación ofrecerá una respuesta alternativa controlada. ⏳ *Pendiente.*
+3. A partir de la película seleccionada, una integración de inteligencia artificial elabora la explicación, la enseñanza o reflexión y la pregunta introspectiva. ✅ *Implementado (LangChain + Groq).*
+4. Si el servicio de IA no responde, falla o tarda más de 15 segundos, la aplicación ofrece una respuesta alternativa controlada. ✅ *Implementado.*
 
 ## Roles de usuario
 
@@ -61,7 +62,7 @@ Ofrecer una experiencia sencilla y cuidada que conecte el cine con el autoconoci
 - **Backend:** Node.js 24, Express 5 y JavaScript con ES Modules, desplegado en **Render**.
 - **Base de datos y ORM:** PostgreSQL en **Supabase** con **Prisma ORM 7**.
 - **Autenticación:** JWT (`jsonwebtoken`) y `bcrypt`.
-- **Inteligencia artificial (proveedor pendiente):** generación de explicaciones, reflexiones y preguntas introspectivas.
+- **Inteligencia artificial:** LangChain (`@langchain/groq`) con modelos de **Groq** y respuesta estructurada validada con Zod. El modelo es configurable mediante la variable `GROQ_MODEL`.
 - **Datos cinematográficos y fases posteriores:** evaluación de TMDB API frente a scraping y extensión `pgvector` en PostgreSQL para búsqueda semántica.
 - **Control de versiones:** Git y GitHub.
 
@@ -95,6 +96,7 @@ El frontend sigue la misma idea: un único cliente HTTP (`services/apiClient.ts`
 | `GET` | `/api/movies/:id` | Público | Detalle de una película |
 | `GET` | `/api/movies/emotions` | Sesión iniciada | Emociones disponibles en el catálogo |
 | `GET` | `/api/movies/search?emotion=triste` | Sesión iniciada | Películas para una emoción |
+| `GET` | `/api/recommendations?emotion=triste` | Sesión iniciada | Recomendación: película, explicación, reflexión y pregunta |
 | `POST` | `/api/movies` | `ADMIN` | Crea una película |
 | `PUT` | `/api/movies/:id` | `ADMIN` | Edita una película |
 | `DELETE` | `/api/movies/:id` | `ADMIN` | Elimina una película |
@@ -133,7 +135,7 @@ npm run dev                 # http://localhost:5173
 
 ## Despliegue
 
-- **Backend en Render** (Web Service): directorio raíz `backend`, comando de build `npm install --include=dev && npm run build`, comando de inicio `npm start` y health check en `/health`. Variables de entorno: `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN` y `CORS_ORIGIN` (URL del frontend, sin barra final).
+- **Backend en Render** (Web Service): directorio raíz `backend`, comando de build `npm install --include=dev && npm run build`, comando de inicio `npm start` y health check en `/health`. Variables de entorno: `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN` (URL del frontend, sin barra final) y, para la IA, `GROQ_API_KEY` y `GROQ_MODEL` (opcionales: sin ellas se usa la respuesta alternativa).
 - **Frontend en Vercel:** directorio raíz `frontend`, preset Vite y variable `VITE_API_URL` con la URL del backend (sin barra final).
 - Ambos servicios se vuelven a desplegar automáticamente con cada `git push` a `main`.
 
@@ -143,12 +145,14 @@ npm run dev                 # http://localhost:5173
 - **Emociones como lista en cada película (`String[]`):** solución provisional mientras se define la lista definitiva de emociones (DEC-01). La evolución prevista es una tabla `Emotion` relacionada.
 - **Token en `localStorage`:** opción sencilla para el MVP. Es vulnerable a ataques XSS; la alternativa más segura sería una cookie `httpOnly`.
 - **Una sola base de datos de Supabase** para desarrollo y producción, adecuada para el alcance del bootcamp.
+- **La IA nunca elige la película:** el backend la selecciona del catálogo y la IA solo escribe sobre ella, a partir de su sinopsis. Así no puede inventar títulos.
+- **LangChain sin LangGraph:** el flujo de la IA es lineal (prompt → modelo → respuesta estructurada); LangGraph tendría sentido si se añadieran pasos con decisiones o bucles.
+- **Desarrollo por ramas:** cada funcionalidad grande (IA, estilos) se desarrolla en su propia rama y se fusiona con `main` solo cuando está terminada y probada.
 
 ## Próximos pasos
 
 - Estilos con un framework CSS (Tailwind CSS o Bootstrap).
 - Definir la lista de emociones y modelarla como tabla relacionada (DEC-01).
-- Integrar la IA para la explicación, la reflexión y la pregunta introspectiva, con respuesta alternativa si falla.
 - Obtener datos de películas con TMDB API o scraping.
 - Búsqueda semántica con `pgvector`.
 

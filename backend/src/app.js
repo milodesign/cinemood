@@ -14,6 +14,10 @@ import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
 import { createAuthRouter } from './routes/authRoutes.js';
 import { createAuthMiddleware } from './middlewares/authMiddleware.js';
+import { createGroqReflectionGenerator } from './ai/groqReflectionGenerator.js';
+import { createRecommendationService } from './services/recommendationService.js';
+import { createRecommendationController } from './controllers/recommendationController.js';
+import { createRecommendationRouter } from './routes/recommendationRoutes.js';
 
 // Composición de dependencias: el único lugar donde se decide qué repositorio se usa.
 const movieRepository = createPrismaMovieRepository(prisma);
@@ -25,6 +29,13 @@ const tokenService = createTokenService({ secret: env.jwtSecret, expiresIn: env.
 const authService = createAuthService({ userRepository, passwordHasher, tokenService });
 const authController = createAuthController({ authService });
 const authMiddleware = createAuthMiddleware({ tokenService });
+
+// Sin clave de Groq no se crea el generador y las recomendaciones usan la respuesta alternativa.
+const reflectionGenerator = env.groqApiKey
+  ? createGroqReflectionGenerator({ apiKey: env.groqApiKey, model: env.groqModel })
+  : null;
+const recommendationService = createRecommendationService({ movieRepository, reflectionGenerator });
+const recommendationController = createRecommendationController({ recommendationService });
 
 const app = express();
 
@@ -41,6 +52,10 @@ app.get('/health', (req, res) => {
 
 app.use('/api/auth', createAuthRouter({ authController }));
 app.use('/api/movies', createMovieRouter({ movieController, authMiddleware }));
+app.use(
+  '/api/recommendations',
+  createRecommendationRouter({ recommendationController, authMiddleware }),
+);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

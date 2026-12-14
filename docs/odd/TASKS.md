@@ -78,13 +78,13 @@ Cada tarea debe analizarse, planificarse, implementarse, probarse y documentarse
 - [ ] Definir las emociones disponibles para el usuario (hoy se obtienen del catálogo; lista definitiva pendiente de DEC-01).
 - [x] Implementar la selección del estado emocional.
 - [x] Crear la lógica de búsqueda de películas compatibles.
-- [ ] Implementar la selección de una película del catálogo.
-- [ ] Integrar un proveedor de inteligencia artificial.
-- [ ] Generar la explicación de la recomendación.
-- [ ] Generar una enseñanza o reflexión.
-- [ ] Generar una pregunta introspectiva.
-- [ ] Implementar una respuesta alternativa si la IA no está disponible.
-- [ ] Probar diferentes estados emocionales y resultados.
+- [x] Implementar la selección de una película del catálogo.
+- [x] Integrar un proveedor de inteligencia artificial (Groq mediante LangChain).
+- [x] Generar la explicación de la recomendación.
+- [x] Generar una enseñanza o reflexión.
+- [x] Generar una pregunta introspectiva.
+- [x] Implementar una respuesta alternativa si la IA no está disponible.
+- [x] Probar diferentes estados emocionales y resultados.
 
 ### Fase 7 — Integración y experiencia de usuario
 

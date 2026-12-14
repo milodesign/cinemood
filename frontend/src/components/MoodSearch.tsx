@@ -1,5 +1,7 @@
 import { MovieCard } from './MovieCard';
+import { RecommendationCard } from './RecommendationCard';
 import { useMoodSearch } from '../hooks/useMoodSearch';
+import { useRecommendation } from '../hooks/useRecommendation';
 import type { Movie } from '../types/movie';
 
 interface MoodSearchResultsProps {
@@ -20,7 +22,7 @@ function MoodSearchResults({ emotion, movies }: MoodSearchResultsProps) {
   return (
     <>
       <p className="mood-search__summary">
-        Películas para cuando te sientes <strong>{emotion}</strong>:
+        Todas las películas para cuando te sientes <strong>{emotion}</strong>:
       </p>
       <ul className="movie-list">
         {movies.map((movie) => (
@@ -43,6 +45,25 @@ export function MoodSearch() {
     error,
     searchByEmotion,
   } = useMoodSearch();
+  const {
+    recommendation,
+    isLoading: isRecommending,
+    error: recommendationError,
+    requestRecommendation,
+    clearRecommendation,
+  } = useRecommendation();
+
+  // Primero se busca; solo si hay películas se pide la recomendación a la IA.
+  const handleSelectEmotion = async (emotion: string) => {
+    const movies = await searchByEmotion(emotion);
+    if (movies === null) return; // Otra emoción más reciente ya está en curso.
+
+    if (movies.length > 0) {
+      await requestRecommendation(emotion);
+    } else {
+      clearRecommendation();
+    }
+  };
 
   const showResults = selectedEmotion && !isSearching && !error;
 
@@ -61,7 +82,7 @@ export function MoodSearch() {
               type="button"
               className={isSelected ? 'emotion-option emotion-option--selected' : 'emotion-option'}
               aria-pressed={isSelected}
-              onClick={() => searchByEmotion(emotion)}
+              onClick={() => handleSelectEmotion(emotion)}
             >
               {emotion}
             </button>
@@ -75,7 +96,24 @@ export function MoodSearch() {
           {error}
         </p>
       )}
-      {showResults && <MoodSearchResults emotion={selectedEmotion} movies={results} />}
+
+      {showResults && (
+        <>
+          {isRecommending && <p className="status">Preparando tu recomendación…</p>}
+          {recommendationError && (
+            <p className="status status--error" role="alert">
+              {recommendationError}
+            </p>
+          )}
+          {recommendation && !isRecommending && (
+            <RecommendationCard
+              recommendation={recommendation}
+              onRequestAnother={() => requestRecommendation(selectedEmotion)}
+            />
+          )}
+          <MoodSearchResults emotion={selectedEmotion} movies={results} />
+        </>
+      )}
     </section>
   );
 }
