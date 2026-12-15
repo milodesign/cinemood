@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Movie } from '../types/movie';
+import { cardClass } from './ui/styles';
 
 interface MovieCardProps {
   movie: Movie;
@@ -8,20 +9,23 @@ interface MovieCardProps {
 
 export function MovieCard({ movie, actions }: MovieCardProps) {
   return (
-    <article className="movie-card">
-      <h3 className="movie-card__title">
-        {movie.title} <span className="movie-card__year">({movie.year})</span>
+    <article className={cardClass}>
+      <h3 className="text-lg font-semibold">
+        {movie.title} <span className="font-normal text-muted">({movie.year})</span>
       </h3>
-      <p className="movie-card__director">{movie.director}</p>
-      <p className="movie-card__synopsis">{movie.synopsis}</p>
-      <ul className="movie-card__emotions" aria-label="Emociones">
+      <p className="mb-2 text-sm text-muted">{movie.director}</p>
+      <p className="mb-3 text-sm leading-relaxed">{movie.synopsis}</p>
+      <ul className="flex flex-wrap gap-1.5" aria-label="Emociones">
         {movie.emotions.map((emotion) => (
-          <li key={emotion} className="emotion-tag">
+          <li
+            key={emotion}
+            className="rounded-full border border-gold px-2.5 py-0.5 text-xs text-gold"
+          >
             {emotion}
           </li>
         ))}
       </ul>
-      {actions && <div className="movie-card__actions">{actions}</div>}
+      {actions && <div className="mt-auto flex flex-wrap justify-end gap-2 pt-4">{actions}</div>}
     </article>
   );
 }

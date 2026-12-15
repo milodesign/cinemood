@@ -1,5 +1,6 @@
 import { MovieListItem } from './MovieListItem';
 import type { Movie, MovieInput } from '../types/movie';
+import { movieGridClass, statusTextClass } from './ui/styles';
 
 interface MovieListProps {
   movies: Movie[];
@@ -10,11 +11,11 @@ interface MovieListProps {
 
 export function MovieList({ movies, canManage, onUpdate, onDelete }: MovieListProps) {
   if (movies.length === 0) {
-    return <p className="status">Todavía no hay películas en el catálogo.</p>;
+    return <p className={statusTextClass}>Todavía no hay películas en el catálogo.</p>;
   }
 
   return (
-    <ul className="movie-list">
+    <ul className={movieGridClass}>
       {movies.map((movie) => (
         <li key={movie.id}>
           <MovieListItem

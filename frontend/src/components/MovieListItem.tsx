@@ -3,6 +3,8 @@ import { DeleteConfirmation } from './DeleteConfirmation';
 import { MovieCard } from './MovieCard';
 import { MovieForm } from './MovieForm';
 import type { Movie, MovieInput } from '../types/movie';
+import { Button } from './ui/Button';
+import { cardClass } from './ui/styles';
 
 // Un único modo evita estados imposibles, como "editando y borrando" a la vez.
 type ItemMode = 'viewing' | 'editing' | 'confirmingDelete';
@@ -29,7 +31,7 @@ export function MovieListItem({ movie, canManage, onUpdate, onDelete }: MovieLis
 
   if (mode === 'editing') {
     return (
-      <div className="movie-card movie-card--editing">
+      <div className={`${cardClass} border-gold`}>
         <MovieForm
           initialMovie={movie}
           submitLabel="Guardar cambios"
@@ -49,16 +51,10 @@ export function MovieListItem({ movie, canManage, onUpdate, onDelete }: MovieLis
       />
     ) : (
       <>
-        <button type="button" className="button" onClick={() => setMode('editing')}>
-          Editar
-        </button>
-        <button
-          type="button"
-          className="button button--danger"
-          onClick={() => setMode('confirmingDelete')}
-        >
+        <Button onClick={() => setMode('editing')}>Editar</Button>
+        <Button variant="danger" onClick={() => setMode('confirmingDelete')}>
           Borrar
-        </button>
+        </Button>
       </>
     );
 

@@ -2,6 +2,8 @@ import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
 import { useAsyncAction } from '../hooks/useAsyncAction';
 import { useAuth } from '../hooks/useAuth';
 import type { LoginCredentials } from '../types/auth';
+import { Button } from './ui/Button';
+import { errorTextClass, fieldClass, inputClass } from './ui/styles';
 
 const EMPTY_CREDENTIALS: LoginCredentials = { email: '', password: '' };
 
@@ -21,11 +23,12 @@ export function LoginForm() {
   };
 
   return (
-    <form className="auth-form" onSubmit={handleSubmit}>
-      <label className="form-field">
+    <form className="grid items-end gap-4 sm:grid-cols-[1fr_1fr_auto]" onSubmit={handleSubmit}>
+      <label className={fieldClass}>
         <span>Email</span>
         <input
           name="email"
+          className={inputClass}
           type="email"
           autoComplete="email"
           value={credentials.email}
@@ -34,10 +37,11 @@ export function LoginForm() {
         />
       </label>
 
-      <label className="form-field">
+      <label className={fieldClass}>
         <span>Contraseña</span>
         <input
           name="password"
+          className={inputClass}
           type="password"
           autoComplete="current-password"
           value={credentials.password}
@@ -46,12 +50,12 @@ export function LoginForm() {
         />
       </label>
 
-      <button type="submit" className="button button--primary" disabled={isSubmitting}>
+      <Button type="submit" variant="primary" disabled={isSubmitting}>
         {isSubmitting ? 'Entrando…' : 'Iniciar sesión'}
-      </button>
+      </Button>
 
       {error && (
-        <p className="status status--error auth-form__error" role="alert">
+        <p className={`${errorTextClass} col-span-full`} role="alert">
           {error}
         </p>
       )}
