@@ -1,4 +1,6 @@
 import { useAsyncAction } from '../hooks/useAsyncAction';
+import { Button } from './ui/Button';
+import { errorTextClass } from './ui/styles';
 
 interface DeleteConfirmationProps {
   itemName: string;
@@ -12,25 +14,20 @@ export function DeleteConfirmation({ itemName, onConfirm, onCancel }: DeleteConf
   const handleConfirm = () => run(onConfirm);
 
   return (
-    <div className="delete-confirmation">
+    <div className="flex w-full flex-col gap-2 text-sm">
       <p>¿Borrar «{itemName}»? Esta acción no se puede deshacer.</p>
       {error && (
-        <p className="status status--error" role="alert">
+        <p className={errorTextClass} role="alert">
           {error}
         </p>
       )}
-      <div className="delete-confirmation__actions">
-        <button type="button" className="button" onClick={onCancel} disabled={isDeleting}>
+      <div className="flex justify-end gap-2">
+        <Button onClick={onCancel} disabled={isDeleting}>
           Cancelar
-        </button>
-        <button
-          type="button"
-          className="button button--danger"
-          onClick={handleConfirm}
-          disabled={isDeleting}
-        >
+        </Button>
+        <Button variant="danger" onClick={handleConfirm} disabled={isDeleting}>
           {isDeleting ? 'Borrando…' : 'Sí, borrar'}
-        </button>
+        </Button>
       </div>
     </div>
   );

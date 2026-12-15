@@ -12,3 +12,8 @@ export const inputClass =
 export const statusTextClass = 'text-muted';
 
 export const errorTextClass = 'text-danger';
+
+export const cardClass = 'flex h-full flex-col rounded-xl border border-line bg-surface p-4';
+
+// 1 columna en móvil, 2 en tablet y 3 en escritorio.
+export const movieGridClass = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3';
