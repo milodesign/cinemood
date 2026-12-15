@@ -1,11 +1,23 @@
-:root {
-  --color-bg: #14121a;
+@import "tailwindcss";
+
+/* Paleta de CINEMOOD. Tailwind genera clases a partir de estos nombres: bg-ink, text-gold, border-line… */
+@theme {
+  --color-ink: #14121a;
   --color-surface: #1f1c28;
-  --color-border: #2f2b3a;
-  --color-text: #ece8f3;
-  --color-text-muted: #a59fb5;
-  --color-accent: #d4a373;
+  --color-line: #2f2b3a;
+  --color-cream: #ece8f3;
+  --color-muted: #a59fb5;
+  --color-gold: #d4a373;
   --color-danger: #e57373;
+}
+
+:root {
+  /* Alias temporales para el CSS antiguo; se eliminan al terminar la migración a Tailwind. */
+  --color-bg: var(--color-ink);
+  --color-border: var(--color-line);
+  --color-text: var(--color-cream);
+  --color-text-muted: var(--color-muted);
+  --color-accent: var(--color-gold);
   --radius: 8px;
   --space: 16px;
 
