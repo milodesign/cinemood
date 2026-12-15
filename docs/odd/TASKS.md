@@ -94,8 +94,8 @@ Cada tarea debe analizarse, planificarse, implementarse, probarse y documentarse
 - [x] Implementar la pantalla de resultados.
 - [x] Implementar la interfaz de administración.
 - [x] Validar formularios y controlar errores.
-- [ ] Revisar la experiencia en distintos tamaños de pantalla.
-- [ ] Aplicar un framework de estilos (Tailwind CSS o Bootstrap, recomendación del profesor).
+- [x] Revisar la experiencia en distintos tamaños de pantalla.
+- [x] Aplicar un framework de estilos (Tailwind CSS, recomendación del profesor).
 
 ### Fase 8 — Inteligencia artificial avanzada y pgvector
 

@@ -58,7 +58,7 @@ Ofrecer una experiencia sencilla y cuidada que conecte el cine con el autoconoci
 
 ## Stack tecnológico
 
-- **Frontend:** React, TypeScript y Vite, desplegado en **Vercel**.
+- **Frontend:** React, TypeScript y Vite, con estilos en **Tailwind CSS 4** (paleta propia de CINEMOOD definida con `@theme`), desplegado en **Vercel**.
 - **Backend:** Node.js 24, Express 5 y JavaScript con ES Modules, desplegado en **Render**.
 - **Base de datos y ORM:** PostgreSQL en **Supabase** con **Prisma ORM 7**.
 - **Autenticación:** JWT (`jsonwebtoken`) y `bcrypt`.
@@ -84,6 +84,8 @@ repositories/  → único acceso a los datos (Prisma / Supabase)
 Las dependencias se inyectan desde `app.js` (composición de dependencias): el servicio recibe el repositorio en lugar de importarlo. Por eso existen dos repositorios intercambiables de películas, uno con Prisma y otro en memoria, y cambiar entre ellos solo requiere modificar una línea.
 
 El frontend sigue la misma idea: un único cliente HTTP (`services/apiClient.ts`) que añade el token a todas las peticiones, hooks con la lógica de estado (`hooks/`) y componentes que solo se encargan de pintar (`components/`). La sesión se comparte con un Context de React.
+
+Los estilos usan Tailwind CSS. Para no repetir clases, los elementos comunes están centralizados en `components/ui/`: un componente `Button` con variantes (`primary`, `secondary`, `danger`, `link`) y un archivo con las combinaciones de clases compartidas (paneles, tarjetas, campos de formulario). La interfaz es *responsive*, y el formulario de películas usa *container queries* para adaptarse al espacio en el que aparece.
 
 ### Endpoints de la API
 
@@ -151,7 +153,6 @@ npm run dev                 # http://localhost:5173
 
 ## Próximos pasos
 
-- Estilos con un framework CSS (Tailwind CSS o Bootstrap).
 - Definir la lista de emociones y modelarla como tabla relacionada (DEC-01).
 - Obtener datos de películas con TMDB API o scraping.
 - Búsqueda semántica con `pgvector`.
