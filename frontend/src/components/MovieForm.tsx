@@ -1,6 +1,8 @@
 import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
 import { useAsyncAction } from '../hooks/useAsyncAction';
 import type { MovieInput } from '../types/movie';
+import { Button } from './ui/Button';
+import { errorTextClass, fieldClass, inputClass } from './ui/styles';
 
 // En el formulario todo es texto; se convierte a MovieInput solo al enviar.
 interface MovieFormValues {
@@ -67,60 +69,85 @@ export function MovieForm({ initialMovie, submitLabel, onSubmit, onCancel }: Mov
   };
 
   return (
-    <form className="movie-form" onSubmit={handleSubmit}>
-      <label className="form-field">
-        <span>Título</span>
-        <input name="title" value={values.title} onChange={handleChange} required />
-      </label>
+    // @container: las columnas dependen del ancho del formulario, no de la pantalla.
+    // Así funciona igual arriba (ancho) que dentro de una tarjeta al editar (estrecho).
+    <form className="@container" onSubmit={handleSubmit}>
+      <div className="grid gap-4 @lg:grid-cols-3">
+        <label className={fieldClass}>
+          <span>Título</span>
+          <input
+            name="title"
+            className={inputClass}
+            value={values.title}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-      <label className="form-field">
-        <span>Año</span>
-        <input
-          name="year"
-          type="number"
-          min={FIRST_FILM_YEAR}
-          value={values.year}
-          onChange={handleChange}
-          required
-        />
-      </label>
+        <label className={fieldClass}>
+          <span>Año</span>
+          <input
+            name="year"
+            className={inputClass}
+            type="number"
+            min={FIRST_FILM_YEAR}
+            value={values.year}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-      <label className="form-field">
-        <span>Director</span>
-        <input name="director" value={values.director} onChange={handleChange} required />
-      </label>
+        <label className={fieldClass}>
+          <span>Director</span>
+          <input
+            name="director"
+            className={inputClass}
+            value={values.director}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-      <label className="form-field form-field--full">
-        <span>Sinopsis</span>
-        <textarea name="synopsis" rows={3} value={values.synopsis} onChange={handleChange} required />
-      </label>
+        <label className={`${fieldClass} col-span-full`}>
+          <span>Sinopsis</span>
+          <textarea
+            name="synopsis"
+            className={inputClass}
+            rows={3}
+            value={values.synopsis}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-      <label className="form-field form-field--full">
-        <span>Emociones (separadas por comas)</span>
-        <input
-          name="emotions"
-          placeholder="triste, ansioso"
-          value={values.emotions}
-          onChange={handleChange}
-          required
-        />
-      </label>
+        <label className={`${fieldClass} col-span-full`}>
+          <span>Emociones (separadas por comas)</span>
+          <input
+            name="emotions"
+            className={inputClass}
+            placeholder="triste, ansioso"
+            value={values.emotions}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-      {error && (
-        <p className="status status--error form-field--full" role="alert">
-          {error}
-        </p>
-      )}
-
-      <div className="form-actions form-field--full">
-        {onCancel && (
-          <button type="button" className="button" onClick={onCancel} disabled={isSubmitting}>
-            Cancelar
-          </button>
+        {error && (
+          <p className={`${errorTextClass} col-span-full`} role="alert">
+            {error}
+          </p>
         )}
-        <button type="submit" className="button button--primary" disabled={isSubmitting}>
-          {isSubmitting ? 'Guardando…' : submitLabel}
-        </button>
+
+        <div className="col-span-full flex justify-end gap-2">
+          {onCancel && (
+            <Button onClick={onCancel} disabled={isSubmitting}>
+              Cancelar
+            </Button>
+          )}
+          <Button type="submit" variant="primary" disabled={isSubmitting}>
+            {isSubmitting ? 'Guardando…' : submitLabel}
+          </Button>
+        </div>
       </div>
     </form>
   );
